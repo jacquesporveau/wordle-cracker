@@ -7,7 +7,9 @@
   "scripts": {
     "build": "tsc",
     "dev": "node --import ./ts-node-register.js src/index.ts",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@types/node": "^24.3.1",
@@ -16,6 +18,7 @@
     "typescript": "^5.9.2"
   },
   "devDependencies": {
-    "@types/prompts": "^2.4.9"
+    "@types/prompts": "^2.4.9",
+    "vitest": "^4.1.12"
   }
 }
