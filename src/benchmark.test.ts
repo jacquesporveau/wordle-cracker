@@ -102,15 +102,15 @@ describe("runBenchmark", () => {
       const result = runBenchmark();
 
       expect(result.total).toBe(2309);
-      expect(result.solvedCount).toBe(2261);
-      expect(result.failedWords).toHaveLength(48);
+      expect(result.solvedCount).toBe(2271);
+      expect(result.failedWords).toHaveLength(38);
       expect(result.distribution).toEqual({
         1: 1,
         2: 141,
-        3: 686,
-        4: 854,
-        5: 434,
-        6: 145,
+        3: 715,
+        4: 865,
+        5: 430,
+        6: 119,
       });
       expect(
         Object.values(result.distribution).reduce((a, b) => a + b, 0)
