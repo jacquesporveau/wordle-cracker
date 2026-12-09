@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { playGame, runBenchmark, summarize } from "./benchmark.js";
 import { MAX_GUESSES } from "./constants.js";
+import type { GuessStrategy } from "./guess-strategy.js";
 import { WordleSolver } from "./wordle-solver.js";
 
 describe("playGame", () => {
@@ -94,6 +95,25 @@ describe("runBenchmark", () => {
     expect(result.total).toBe(3);
     expect(result.solvedCount).toBe(2);
     expect(result.failedWords).toEqual(["lover"]);
+  });
+
+  it("creates a new solver for every word", () => {
+    let created = 0;
+    runBenchmark(["crane", "pasta", "lover"], () => {
+      created++;
+      return new WordleSolver();
+    });
+    expect(created).toBe(3);
+  });
+
+  it("plays each game with the solver it is given", () => {
+    const strategy: GuessStrategy = { chooseGuess: () => undefined };
+    const result = runBenchmark(
+      ["crane", "pasta"],
+      () => new WordleSolver(strategy)
+    );
+    expect(result.solvedCount).toBe(1);
+    expect(result.failedWords).toEqual(["pasta"]);
   });
 
   it(
