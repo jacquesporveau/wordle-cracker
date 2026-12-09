@@ -116,6 +116,20 @@ describe("runBenchmark", () => {
     expect(result.failedWords).toEqual(["pasta"]);
   });
 
+  it("reports progress after each word", () => {
+    const progress: [number, number][] = [];
+    runBenchmark(
+      ["crane", "pasta", "lover"],
+      () => new WordleSolver(),
+      (done, total) => progress.push([done, total])
+    );
+    expect(progress).toEqual([
+      [1, 3],
+      [2, 3],
+      [3, 3],
+    ]);
+  });
+
   it(
     "matches the current baseline across the full answer list",
     () => {

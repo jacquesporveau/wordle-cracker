@@ -72,6 +72,13 @@ export const summarize = (games: readonly GameResult[]): BenchmarkResult => {
 
 export const runBenchmark = (
   answerList: readonly string[] = answers,
-  createSolver: () => WordleSolver = () => new WordleSolver()
+  createSolver: () => WordleSolver = () => new WordleSolver(),
+  onProgress: (done: number, total: number) => void = () => {}
 ): BenchmarkResult =>
-  summarize(answerList.map((answer) => playGame(answer, createSolver())));
+  summarize(
+    answerList.map((answer, index) => {
+      const game = playGame(answer, createSolver());
+      onProgress(index + 1, answerList.length);
+      return game;
+    })
+  );

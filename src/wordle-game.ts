@@ -1,5 +1,6 @@
 import prompts from "prompts";
 import { MAX_GUESSES, SOLVED_FEEDBACK, STARTING_WORD } from "./constants.js";
+import { MinimaxStrategy } from "./minimax-strategy.js";
 import { WordleSolver } from "./wordle-solver.js";
 import { type FeedbackResponse } from "./types.js";
 
@@ -7,7 +8,7 @@ export class WordleGame {
   private solver: WordleSolver;
 
   constructor() {
-    this.solver = new WordleSolver();
+    this.solver = new WordleSolver(new MinimaxStrategy());
   }
 
   public async play(): Promise<void> {
