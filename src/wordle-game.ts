@@ -1,4 +1,5 @@
 import prompts from "prompts";
+import { MAX_GUESSES, SOLVED_FEEDBACK, STARTING_WORD } from "./constants.js";
 import { WordleSolver } from "./wordle-solver.js";
 import { type FeedbackResponse } from "./types.js";
 
@@ -10,9 +11,9 @@ export class WordleGame {
   }
 
   public async play(): Promise<void> {
-    let currentGuess = "crane";
+    let currentGuess = STARTING_WORD;
 
-    for (let guessNumber = 1; guessNumber <= 6; guessNumber++) {
+    for (let guessNumber = 1; guessNumber <= MAX_GUESSES; guessNumber++) {
       console.log(`Your guess #${guessNumber} is "${currentGuess}"`);
 
       const feedback = (await prompts<string>({
@@ -21,9 +22,7 @@ export class WordleGame {
         message: `What is the feedback for guess #${guessNumber}?`,
       })) as FeedbackResponse;
 
-      if (
-        this.solver.isSolved({ guess: currentGuess, feedback: feedback.value })
-      ) {
+      if (feedback.value === SOLVED_FEEDBACK) {
         console.log(`The answer is "${currentGuess}"`);
         console.log(`I solved it in ${guessNumber} guesses!`);
         return;
