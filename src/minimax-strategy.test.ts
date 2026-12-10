@@ -55,7 +55,7 @@ describe("MinimaxStrategy", () => {
     expect(candidates).toEqual(ightWords);
   });
 
-  it.skip("remembers its choice for a candidate list it has already seen", () => {
+  it("remembers its choice for a candidate list it has already seen", () => {
     const strategy = new MinimaxStrategy();
     const first = strategy.chooseGuess(ightWords);
 
@@ -66,7 +66,7 @@ describe("MinimaxStrategy", () => {
     expect(getFeedback).not.toHaveBeenCalled();
   });
 
-  it.skip(
+  it(
     "solves every answer in the list",
     () => {
       const strategy = new MinimaxStrategy();

@@ -18,11 +18,19 @@ const largestGroupSize = (
 };
 
 export class MinimaxStrategy implements GuessStrategy {
+  private readonly cache = new Map<string, string | undefined>();
+
   constructor(private readonly guesses: readonly string[] = answers) {}
 
   public chooseGuess(candidates: readonly string[]): string | undefined {
     if (candidates.length === 0) {
       return undefined;
+    }
+
+    const serializedCandidates = (this.serializeCandidates(candidates))
+
+    if (this.cache.has(serializedCandidates)) {
+      return this.cache.get(serializedCandidates)
     }
 
     const possibleAnswers = new Set(candidates);
@@ -45,6 +53,12 @@ export class MinimaxStrategy implements GuessStrategy {
       }
     }
 
+    this.cache.set(serializedCandidates, bestGuess)
+
     return bestGuess;
+  }
+
+  private serializeCandidates(candidates: readonly string[]): string {
+    return candidates.join('|');
   }
 }
